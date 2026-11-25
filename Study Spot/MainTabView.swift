@@ -10,7 +10,6 @@
 import SwiftUI
 import SwiftData
 
-// Unit 3.2: TabView with Home, Map and Settings
 struct MainTabView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var spots: [StudySpot]
@@ -47,7 +46,7 @@ struct MainTabView: View {
         }
     }
 
-    // First time only: save the two starting spots in the database
+   
     private func addStartingSpots() {
         if spots.isEmpty {
             let cafe = StudySpot(
