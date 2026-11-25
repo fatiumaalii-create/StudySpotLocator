@@ -9,14 +9,13 @@
 import SwiftUI
 import SwiftData
 
-// Screen 5: Study Spots (list from SwiftData, search, swipe to delete)
+// Screen 5: Study Spots
 struct StudySpotsView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var spots: [StudySpot]
 
     @State private var searchText = ""
 
-    // Only the spots that match the search text (loops + Strings lesson)
     private var filteredSpots: [StudySpot] {
         var result: [StudySpot] = []
         for spot in spots {
@@ -81,7 +80,6 @@ struct StudySpotsView: View {
         .navigationTitle("Study Spots")
     }
 
-    // Unit 4.5: delete from the database
     private func deleteSpots(offsets: IndexSet) {
         withAnimation {
             offsets.map { filteredSpots[$0] }.forEach(modelContext.delete)
