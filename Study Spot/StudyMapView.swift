@@ -11,14 +11,13 @@ import SwiftUI
 import MapKit
 import CoreLocation
 
-// Unit 5.1: coordinates of the two places
 extension CLLocationCoordinate2D {
     static let quietCafe = CLLocationCoordinate2D(latitude: 25.1972, longitude: 55.2744)
     static let campusLibrary = CLLocationCoordinate2D(latitude: 25.1985, longitude: 55.2774)
 }
 
 // Screen 8: Map
-// spotName = "" shows both places, otherwise the map zooms to that spot
+
 struct StudyMapView: View {
     @ObservedObject var locationManager = LocationManager()
 
@@ -28,7 +27,6 @@ struct StudyMapView: View {
     @State private var mapStyleName = "Standard"
     let styleNames = ["Standard", "Hybrid"]
 
-    // Unit 1.4: if / else to choose the map style
     private var currentStyle: MapStyle {
         if mapStyleName == "Standard" {
             return .standard
@@ -67,7 +65,6 @@ struct StudyMapView: View {
         }
     }
 
-    // Move the camera to the chosen spot
     func showSpot() {
         if spotName == "Quiet Cafe" {
             cameraPosition = .region(
@@ -94,9 +91,7 @@ struct StudyMapView: View {
     }
 }
 
-// ---------------------------------------------------------
-// Unit 5.1: asks the user for location permission
-// ---------------------------------------------------------
+
 class LocationManager: NSObject, ObservableObject, CLLocationManagerDelegate {
     private let manager = CLLocationManager()
 
