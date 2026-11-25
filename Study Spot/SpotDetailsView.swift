@@ -5,15 +5,12 @@
 //  Created by apple on 12/11/2026.
 //
 
-//
-//  SpotDetailsView.swift
-//  Study Spot
-//
+
 
 import SwiftUI
 import SwiftData
 
-// Screen 6: Spot details (same screen for the cafe, the library and added spots)
+// Screen 6: Spot details
 struct SpotDetailsView: View {
     var spot: StudySpot
 
@@ -64,7 +61,7 @@ struct SpotDetailsView: View {
                         .foregroundColor(.gray)
                 }
 
-                // Unit 2.4: Picker
+
                 Picker("Drink", selection: $selectedDrink) {
                     ForEach(drinks, id: \.self) { drink in
                         Text(drink)
@@ -77,7 +74,7 @@ struct SpotDetailsView: View {
                         .bold()
                 }
 
-                // A cafe booking needs a drink, a library booking does not
+
                 if spot.hasCoffee && selectedDrink == "No drink" {
                     Text("Pick a drink to save your booking.")
                         .foregroundColor(.gray)
@@ -134,7 +131,7 @@ struct SpotDetailsView: View {
             }
         }
         .navigationTitle(spot.name)
-        // Edit opens the Add / Edit Spot screen (screen 7)
+
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 NavigationLink(destination: AddSpotView(spotToEdit: spot)) {
