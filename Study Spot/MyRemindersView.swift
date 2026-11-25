@@ -11,7 +11,7 @@ import SwiftUI
 import SwiftData
 import UserNotifications
 
-// Screen 9: My Reminders (one reminder for each study spot)
+// Screen 9: My Reminders
 struct MyRemindersView: View {
     @Query private var spots: [StudySpot]
 
@@ -27,7 +27,6 @@ struct MyRemindersView: View {
 
     let minuteOptions = [1, 5, 10, 30, 60, 120]
 
-    // Names of all spots, for the Picker
     private var spotNames: [String] {
         var names: [String] = []
         for spot in spots {
@@ -36,7 +35,6 @@ struct MyRemindersView: View {
         return names
     }
 
-    // Only the spots that have a saved reminder
     private var reminderSpots: [StudySpot] {
         var result: [StudySpot] = []
         for spot in spots {
@@ -119,7 +117,7 @@ struct MyRemindersView: View {
     }
 
     func saveReminder() {
-        // Find the spot that was chosen in the Picker (optionals lesson)
+
         var chosenSpot: StudySpot? = nil
         for spot in spots {
             if spot.name == selectedSpotName {
@@ -156,7 +154,7 @@ struct MyRemindersView: View {
         }
     }
 
-    // Unit 3.3: ask for permission
+
     func requestNotificationPermission() {
         UNUserNotificationCenter.current().requestAuthorization(
             options: [.alert, .badge, .sound]
@@ -169,7 +167,7 @@ struct MyRemindersView: View {
         }
     }
 
-    // Unit 3.3: schedule a local notification
+
     func scheduleNotification(for spot: StudySpot) {
         let content = UNMutableNotificationContent()
         content.title = "Study Reminder"
@@ -181,7 +179,6 @@ struct MyRemindersView: View {
             repeats: false
         )
 
-        // same identifier for the same spot, so saving again replaces the old one
         let request = UNNotificationRequest(
             identifier: spot.id.uuidString,
             content: content,
