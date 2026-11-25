@@ -16,7 +16,7 @@ let studyText = Color(red: 16.0 / 255, green: 45.0 / 255, blue: 30.0 / 255)
 let fieldColor = Color(red: 251.0 / 255, green: 249.0 / 255, blue: 243.0 / 255)
 
 struct ContentView: View {
-    @AppStorage("isSignedIn") private var isSignedIn = false      // Unit 4.1
+    @AppStorage("isSignedIn") private var isSignedIn = false    
     @AppStorage("isDarkMode") private var isDarkMode = false
 
     var body: some View {
