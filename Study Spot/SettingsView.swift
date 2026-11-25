@@ -5,16 +5,11 @@
 //  Created by apple on 25/11/2026.
 //
 
-//
-//  SettingsView.swift
-//  Study Spot
-//
 
 import SwiftUI
 
 // Screen 10: Settings
 struct SettingsView: View {
-    // Unit 4.1: @AppStorage keeps the values after the app is closed
     @AppStorage("studentName") private var savedName = ""
     @AppStorage("isDarkMode") private var isDarkMode = false
     @AppStorage("isSignedIn") private var isSignedIn = false
