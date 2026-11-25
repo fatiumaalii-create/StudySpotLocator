@@ -37,7 +37,8 @@ struct SettingsView: View {
 
             Section {
                 Button("Sign Out") {
-                    isSignedIn = false          // ContentView goes back to the start
+                    isSignedIn = false
+                    
                 }
                 .foregroundColor(.red)
             }
