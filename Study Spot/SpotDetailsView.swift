@@ -10,7 +10,6 @@
 import SwiftUI
 import SwiftData
 
-// Screen 6: Spot details
 struct SpotDetailsView: View {
     var spot: StudySpot
 
@@ -51,6 +50,7 @@ struct SpotDetailsView: View {
             }
 
             Section("Drink Menu") {
+
                 if spot.hasCoffee {
                     Text("Choose one drink before saving.")
                         .font(.subheadline)
@@ -61,24 +61,23 @@ struct SpotDetailsView: View {
                         .foregroundColor(.gray)
                 }
 
-
                 Picker("Drink", selection: $selectedDrink) {
                     ForEach(drinks, id: \.self) { drink in
                         Text(drink)
                     }
                 }
-                .pickerStyle(.menu)
-
+                .pickerStyle(MenuPickerStyle())
+                
                 if selectedDrink != "No drink" {
                     Text("Selected drink price: AED \(priceForDrink(selectedDrink))")
                         .bold()
                 }
 
-
                 if spot.hasCoffee && selectedDrink == "No drink" {
                     Text("Pick a drink to save your booking.")
                         .foregroundColor(.gray)
                 } else {
+
                     Button(spot.bookingSaved ? "Update Booking" : "Save Booking") {
                         saveBooking()
                     }
@@ -113,7 +112,7 @@ struct SpotDetailsView: View {
             }
 
             Section {
-                NavigationLink(destination: StudyMapView(spotName: spot.name)) {
+                NavigationLink(destination: StudyMapView()) {
                     HStack {
                         Image(systemName: "mappin")
                         Text("View on Map")
@@ -140,6 +139,7 @@ struct SpotDetailsView: View {
             }
         }
         .onAppear {
+
             if spot.bookingSaved {
                 selectedDrink = spot.drinkBooked
             }
@@ -157,7 +157,6 @@ struct SpotDetailsView: View {
         selectedDrink = "No drink"
     }
 
-    // Unit 1.4: switch
     func priceForDrink(_ drink: String) -> Int {
         switch drink {
         case "Americano":
