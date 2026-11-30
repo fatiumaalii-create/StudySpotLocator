@@ -7,6 +7,7 @@
 
 
 
+
 import SwiftUI
 import MapKit
 import CoreLocation
@@ -16,14 +17,9 @@ extension CLLocationCoordinate2D {
     static let campusLibrary = CLLocationCoordinate2D(latitude: 25.1985, longitude: 55.2774)
 }
 
-// Screen 8: Map
-
 struct StudyMapView: View {
     @ObservedObject var locationManager = LocationManager()
 
-    var spotName: String = ""
-
-    @State private var cameraPosition: MapCameraPosition = .automatic
     @State private var mapStyleName = "Standard"
     let styleNames = ["Standard", "Hybrid"]
 
@@ -37,6 +33,7 @@ struct StudyMapView: View {
 
     var body: some View {
         VStack(spacing: 8) {
+
             Picker("Map Style", selection: $mapStyleName) {
                 ForEach(styleNames, id: \.self) { style in
                     Text(style)
@@ -45,13 +42,14 @@ struct StudyMapView: View {
             .pickerStyle(SegmentedPickerStyle())
             .padding(.horizontal, 20)
 
-            Map(position: $cameraPosition) {
+            Map(interactionModes: .all) {
                 Marker("Quiet Cafe", systemImage: "cup.and.saucer.fill", coordinate: .quietCafe)
                     .tint(.red)
                 Marker("Campus Library", systemImage: "building.columns.fill", coordinate: .campusLibrary)
                     .tint(.red)
             }
             .mapStyle(currentStyle)
+
             .mapControls {
                 MapUserLocationButton()
                 MapCompass()
@@ -61,32 +59,6 @@ struct StudyMapView: View {
         .navigationTitle("Map")
         .onAppear {
             locationManager.requestPermission()
-            showSpot()
-        }
-    }
-
-    func showSpot() {
-        if spotName == "Quiet Cafe" {
-            cameraPosition = .region(
-                MKCoordinateRegion(
-                    center: .quietCafe,
-                    span: MKCoordinateSpan(latitudeDelta: 0.008, longitudeDelta: 0.008)
-                )
-            )
-        } else if spotName == "Campus Library" {
-            cameraPosition = .region(
-                MKCoordinateRegion(
-                    center: .campusLibrary,
-                    span: MKCoordinateSpan(latitudeDelta: 0.008, longitudeDelta: 0.008)
-                )
-            )
-        } else {
-            cameraPosition = .region(
-                MKCoordinateRegion(
-                    center: .quietCafe,
-                    span: MKCoordinateSpan(latitudeDelta: 0.025, longitudeDelta: 0.025)
-                )
-            )
         }
     }
 }
