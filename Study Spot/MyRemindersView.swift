@@ -7,26 +7,26 @@
 
 
 
+
+
 import SwiftUI
 import SwiftData
 import UserNotifications
 
-// Screen 9: My Reminders
 struct MyRemindersView: View {
     @Query private var spots: [StudySpot]
-
     var spotName: String = ""
-
+    
     @State private var selectedSpotName = ""
     @State private var minutes = 30
     @State private var enableNotification = true
-
+    
     @State private var showAlert = false
     @State private var alertTitle = ""
     @State private var alertMessage = ""
 
     let minuteOptions = [1, 5, 10, 30, 60, 120]
-
+    
     private var spotNames: [String] {
         var names: [String] = []
         for spot in spots {
@@ -70,7 +70,7 @@ struct MyRemindersView: View {
                         }
                     }
                     .onDelete(perform: deleteReminders)
-
+                    
                     Text("Swipe left on a reminder to delete it.")
                         .font(.caption)
                         .foregroundColor(.gray)
@@ -78,6 +78,7 @@ struct MyRemindersView: View {
             }
 
             Section("Add / Edit Reminder") {
+
                 Picker("Study Spot", selection: $selectedSpotName) {
                     ForEach(spotNames, id: \.self) { name in
                         Text(name)
@@ -100,7 +101,7 @@ struct MyRemindersView: View {
         .navigationTitle("My Reminders")
         .onAppear {
             requestNotificationPermission()
-
+            
             if spotName != "" {
                 selectedSpotName = spotName
             } else if spots.count > 0 {
@@ -125,14 +126,13 @@ struct MyRemindersView: View {
             }
         }
 
+
         if let spot = chosenSpot {
             spot.reminderMinutes = minutes
             spot.reminderNotification = enableNotification
 
             if enableNotification {
                 scheduleNotification(for: spot)
-            } else {
-                cancelNotification(for: spot)
             }
 
             alertTitle = "Reminder Saved"
@@ -148,12 +148,10 @@ struct MyRemindersView: View {
     func deleteReminders(offsets: IndexSet) {
         for index in offsets {
             let spot = reminderSpots[index]
-            cancelNotification(for: spot)
             spot.reminderMinutes = 0
             spot.reminderNotification = false
         }
     }
-
 
     func requestNotificationPermission() {
         UNUserNotificationCenter.current().requestAuthorization(
@@ -167,12 +165,13 @@ struct MyRemindersView: View {
         }
     }
 
-
     func scheduleNotification(for spot: StudySpot) {
+
         let content = UNMutableNotificationContent()
         content.title = "Study Reminder"
         content.body = "Time to study at \(spot.name)!"
         content.sound = .default
+
 
         let trigger = UNTimeIntervalNotificationTrigger(
             timeInterval: Double(minutes * 60),
@@ -186,10 +185,5 @@ struct MyRemindersView: View {
         )
 
         UNUserNotificationCenter.current().add(request)
-    }
-
-    func cancelNotification(for spot: StudySpot) {
-        UNUserNotificationCenter.current()
-            .removePendingNotificationRequests(withIdentifiers: [spot.id.uuidString])
     }
 }
